@@ -14,6 +14,8 @@ assets/fonts/              self-hosted WOFF2 (latin subsets) + OFL licences
 robots.txt, sitemap.xml
 .well-known/security.txt   RFC 9116 security contact
 _headers                   security + cache headers (Cloudflare Pages syntax)
+vercel.json                the same headers for Vercel (current host); kept in sync by check.mjs
+.vercelignore              keeps repo tooling off the public site
 scripts/serve.mjs          local preview server that applies _headers
 scripts/check.mjs          acceptance checks (also run in CI)
 ```
@@ -50,4 +52,4 @@ The impact chart is hand-written SVG with two axes: farmers on the left (2.25 px
 
 ## Deploy
 
-The site is meant for Cloudflare Pages, which reads `_headers` and serves `404.html` automatically. Hosting and DNS changes need CEO/Board approval and are not part of this repo's workflow.
+The site is currently deployed by Vercel's GitHub integration: every PR gets a preview, and **every merge to `main` deploys to production**. So merging needs the same approval as a production release. Vercel reads `vercel.json`. Cloudflare Pages, the planned host (KILA-49, Phase 4), reads `_headers`. Both files carry identical headers, and `scripts/check.mjs` fails if they drift apart. Changes to hosting or DNS need CEO/Board approval.

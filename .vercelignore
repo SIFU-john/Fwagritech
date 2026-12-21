@@ -1,0 +1,5 @@
+# Repo tooling and docs: not part of the public site
+scripts/
+README.md
+_headers
+.github/

@@ -86,6 +86,12 @@ ok(/addEventListener\('scroll',[^;]*\{passive:true\}\)/.test(js), 'scroll listen
 for (const h of ['Content-Security-Policy', 'Strict-Transport-Security', 'X-Content-Type-Options: nosniff', 'Referrer-Policy: strict-origin-when-cross-origin', 'Permissions-Policy: camera=(), microphone=(), geolocation=()', 'Cross-Origin-Opener-Policy: same-origin'])
   ok(headers.includes(h), `_headers sets ${h.split(':')[0]}`);
 ok(!/unsafe-inline|unsafe-eval/.test(headers), 'CSP has no unsafe-inline / unsafe-eval');
+// The site currently deploys on Vercel (vercel.json); _headers is for Cloudflare Pages. Both must match.
+const vercel = JSON.parse(await read('vercel.json'));
+const vAll = Object.fromEntries(vercel.headers.find((r) => r.source === '/(.*)').headers.map((h) => [h.key, h.value]));
+const cfAll = Object.fromEntries(headers.split(/\n(?=\S)/).find((b) => b.startsWith('/*')).split('\n').slice(1)
+  .filter((l) => /^\s+\S/.test(l)).map((l) => { const i = l.indexOf(':'); return [l.slice(0, i).trim(), l.slice(i + 1).trim()]; }));
+ok(JSON.stringify(Object.entries(vAll).sort()) === JSON.stringify(Object.entries(cfAll).sort()), 'vercel.json and _headers send identical security headers');
 
 // 8. Every local asset referenced exists
 const refs = new Set([...all.matchAll(/(?:src|href|srcset)="([^"]+)"|url\(([^)]+)\)/g)]
