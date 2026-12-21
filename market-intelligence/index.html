@@ -17,4 +17,6 @@ const heading=Array.from(main.children).find(n=>n.tagName==='H2'&&n.textContent.
 const atlas=document.querySelector('.atlas-grid');if(atlas&&atlas.children.length===2){for(const [i,label] of ['Weekly price summary','Explore prices across Nigeria'].entries()){const panel=atlas.children[i];const heading=document.createElement('h3');heading.textContent=label;panel.prepend(heading);wrap(heading,Array.from(panel.childNodes).filter(n=>n!==heading))}}
 const controls=document.createElement('div');controls.className='fold-actions';for(const [label,open] of [['Expand all',true],['Collapse all',false]]){const button=document.createElement('button');button.type='button';button.textContent=label;button.onclick=()=>main.querySelectorAll('details.dashboard-fold').forEach(d=>d.open=open);controls.append(button)}main.prepend(controls);
 });
-</script></body></html>
+</script><elevenlabs-convai agent-id="agent_1501maccpvr8eaprbag4wb2f0y0p"></elevenlabs-convai>
+<script src="https://unpkg.com/@elevenlabs/convai-widget-embed" async type="text/javascript"></script>
+</body></html>
