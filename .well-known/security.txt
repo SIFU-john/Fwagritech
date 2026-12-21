@@ -1,0 +1,6 @@
+# FarmersWay AgriTech security contact (RFC 9116)
+# TODO(client): replace with a dedicated alias (e.g. security@fwagritech.com) once it exists.
+Contact: mailto:pelumi@fwagritech.com
+Expires: 2027-12-20T00:00:00Z
+Preferred-Languages: en
+Canonical: https://fwagritech.com/.well-known/security.txt
